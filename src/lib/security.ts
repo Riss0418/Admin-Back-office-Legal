@@ -85,7 +85,8 @@ export function applyCsrfCookies(
   const isHttps = forwardedProto
     ? forwardedProto.split(",")[0].trim() === "https"
     : req?.nextUrl.protocol === "https:";
-  const secureCookie = isHttps || (process.env.VERCEL === "1");
+  const secureCookie =
+    isHttps || process.env.VERCEL === "1" || process.env.RENDER === "true";
 
   response.cookies.set(SESSION_COOKIE_NAME, sessionId, {
     httpOnly: true,
