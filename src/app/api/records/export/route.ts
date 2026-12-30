@@ -23,6 +23,20 @@ export async function POST(req: NextRequest) {
 
   const csrf = verifyCsrfRequest(req);
   if (!csrf.valid) {
+    appendAudit({
+      action: "security.csrf_blocked",
+      severity: "critical",
+      actor: { id: "unknown", name: "Unverified Request", role: "External" },
+      targetType: "system",
+      targetIds: [],
+      targetSummary: scope,
+      summary: csrf.reason || "Blocked CSV export due to invalid CSRF token",
+      ipAddress,
+      userAgent,
+      csrfVerified: false,
+      requestId,
+      affectedCount: 0,
+    });
     return NextResponse.json(
       { error: csrf.reason || "CSRF validation failed.", code: "CSRF_INVALID" },
       { status: 403 }
