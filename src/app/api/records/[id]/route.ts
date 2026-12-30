@@ -188,7 +188,7 @@ export async function PATCH(
     next.jurisdiction = patch.jurisdiction;
   }
   if (patch.contractValue !== undefined) {
-    track("contractValue", "Value (USD)", existing.contractValue, patch.contractValue);
+    track("contractValue", "Value (INR)", existing.contractValue, patch.contractValue);
     next.contractValue = patch.contractValue;
   }
   if (patch.filingDate !== undefined) {

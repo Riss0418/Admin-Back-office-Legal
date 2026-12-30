@@ -329,7 +329,7 @@ export function RecordFormDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="rec-value">Matter / Contract Value (USD)</Label>
+              <Label htmlFor="rec-value">Matter / Contract Value (INR)</Label>
               <Input
                 id="rec-value"
                 type="number"

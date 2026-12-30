@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
     "Confidentiality",
     "Assigned Partner",
     "Jurisdiction",
-    "Value (USD)",
+    "Value (INR)",
     "Filing Date",
     "Due Date",
     "Updated At",
