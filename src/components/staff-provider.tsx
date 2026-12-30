@@ -14,10 +14,10 @@ interface StaffContextValue {
 
 const DEFAULT_STAFF: StaffMember = {
   id: "stf_01",
-  name: "Eleanor Vance",
+  name: "Ananya Deshmukh",
   role: "Managing Partner",
-  email: "e.vance@vanguardllp.com",
-  initials: "EV",
+  email: "a.deshmukh@vanguardllp.in",
+  initials: "AD",
   department: "M&A",
 };
 

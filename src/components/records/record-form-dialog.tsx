@@ -63,7 +63,7 @@ export function RecordFormDialog({
   const [confidentiality, setConfidentiality] =
     React.useState<ConfidentialityLevel>("confidential");
   const [assignedPartnerId, setAssignedPartnerId] = React.useState("stf_01");
-  const [jurisdiction, setJurisdiction] = React.useState("Delaware, USA");
+  const [jurisdiction, setJurisdiction] = React.useState("Mumbai, Maharashtra");
   const [contractValue, setContractValue] = React.useState("500000");
   const [filingDate, setFilingDate] = React.useState(() => new Date().toISOString().slice(0, 10));
   const [dueDate, setDueDate] = React.useState(() => {
@@ -108,7 +108,7 @@ export function RecordFormDialog({
       setStatus("active");
       setConfidentiality("confidential");
       setAssignedPartnerId(activeActor?.id ?? "stf_01");
-      setJurisdiction("Delaware, USA");
+      setJurisdiction("Mumbai, Maharashtra");
       setContractValue("500000");
       setFilingDate(new Date().toISOString().slice(0, 10));
       const d = new Date();
@@ -223,7 +223,7 @@ export function RecordFormDialog({
                 required
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
-                placeholder="e.g. Meridian Holdings Corp."
+                placeholder="e.g. Sahyadri Holdings Pvt. Ltd."
                 aria-invalid={Boolean(fieldErrors.clientName)}
               />
               {fieldErrors.clientName && (
@@ -238,7 +238,7 @@ export function RecordFormDialog({
                 required
                 value={jurisdiction}
                 onChange={(e) => setJurisdiction(e.target.value)}
-                placeholder="e.g. Delaware, USA"
+                placeholder="e.g. Mumbai, Maharashtra"
               />
               {fieldErrors.jurisdiction && (
                 <p className="text-xs text-destructive">{fieldErrors.jurisdiction[0]}</p>
